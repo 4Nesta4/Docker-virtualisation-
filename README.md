@@ -2,27 +2,27 @@
 
 ## Étapes
 
-**1.** Je vérifie que Docker est installé avec `docker --version`.
+**1.** Je vérifie que Docker est installé avec docker --version.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20123428.png)
 
-**2.** Je vérifie que Docker Desktop est démarré avec `docker info`.
+**2.** Je vérifie que Docker Desktop est démarré avec docker info.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20123653.png)
 
-**3.** Je crée le réseau dédié `wordpress-net` pour que les conteneurs puissent communiquer.
+**3.** Je crée le réseau dédié wordpress-net pour que les conteneurs puissent communiquer.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20123946.png)
 
-**4.** Je vérifie que le réseau `wordpress-net` apparaît dans la liste.
+**4.** Je vérifie que le réseau wordpress-net apparaît dans la liste.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20124221.png)
 
-**5.** Je crée le volume `mysql_data` pour garder la base de données.
+**5.** Je crée le volume mysql_data pour garder la base de données.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20124407.png)
 
-**6.** Je crée le volume `wordpress_data` pour garder les fichiers du site.
+**6.** Je crée le volume wordpress_data pour garder les fichiers du site.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20124440.png)
 
@@ -38,11 +38,11 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20124846.png)
 
-**10.** Je vérifie que le conteneur MySQL tourne avec `docker ps`.
+**10.** Je vérifie que le conteneur MySQL tourne avec docker ps.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20125048.png)
 
-**11.** Je lis les logs de MySQL : il est prêt (`ready for connections`).
+**11.** Je lis les logs de MySQL : il est prêt (ready for connections).
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20125114.png)
 
@@ -66,15 +66,15 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20151404.png)
 
-**17.** J'arrête les deux conteneurs avec `docker stop`.
+**17.** J'arrête les deux conteneurs avec docker stop.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20151604.png)
 
-**18.** Je vérifie qu'ils sont arrêtés (statut `Exited`).
+**18.** Je vérifie qu'ils sont arrêtés (statut Exited).
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20151643.png)
 
-**19.** Je supprime les deux conteneurs avec `docker rm`.
+**19.** Je supprime les deux conteneurs avec docker rm.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20151735.png)
 
@@ -96,11 +96,11 @@
 
 ## Erreur rencontrée
 
-**1.** En ouvrant `localhost:3000`, j'obtiens l'erreur « Error establishing a database connection ».
+**1.** En ouvrant localhost:3000, j'obtiens l'erreur « Error establishing a database connection ».
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20140647.png)
 
-**2.** Je vérifie avec `docker ps -a` que les deux conteneurs tournent bien.
+**2.** Je vérifie avec docker ps -a que les deux conteneurs tournent bien.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20145045.png)
 
