@@ -112,7 +112,7 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20145457.png)
 
-**5.** Je compare les variables des deux conteneurs : le mot de passe de WordPress ne correspond pas à celui de MySQL.
+**5.** Je compare les variables des deux conteneurs : le mot de passe de WordPress ne correspond pas à celui de MySQL. L'un est W*****3 et l'autre N*******3
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20145710.png)
 
