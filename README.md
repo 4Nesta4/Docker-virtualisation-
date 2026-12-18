@@ -1,6 +1,6 @@
 # TP Docker & virtualisation — WordPress + MySQL en CLI
 
-## Étapes
+## Niveau 1 : Novice — Étapes
 
 **1.** Je vérifie que Docker est installé avec docker --version.
 
@@ -94,7 +94,7 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20152224.png)
 
-## Erreur rencontrée
+## Niveau 1 : Novice — Erreur rencontrée
 
 **1.** En ouvrant localhost:3000, j'obtiens l'erreur « Error establishing a database connection ».
 
@@ -123,3 +123,81 @@
 **7.** Je recrée le conteneur WordPress avec le bon mot de passe, ce qui corrige l'erreur.
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20150111.png)
+
+## Niveau 2 : Engineer — Étapes
+
+**1.** Je reprends le lendemain : les anciens conteneurs sont arrêtés (Exited (255)) car ils n'avaient pas de restart policy.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20130015.png)
+
+**2.** Je vérifie que mes volumes sont toujours là, puis je supprime les anciens conteneurs pour les recréer avec les nouvelles options.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20130335.png)
+
+**3.** Je vérifie que le réseau wordpress-net existe toujours.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20130400.png)
+
+**4.** Je crée un dossier de travail C:\tp-docker-niveau2 et j'entre dedans.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20130730.png)
+
+**5.** Je crée le fichier .env qui contient les mots de passe (floutés sur la capture).
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20130945.png)
+
+**6.** Je vérifie avec dir que le fichier s'appelle bien .env et pas .env.txt.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20131029.png)
+
+**7.** J'écris le Dockerfile : il part de l'image wordpress:latest et ajoute un health check.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20131732.png)
+
+**8.** Je crée le fichier Dockerfile et je l'ouvre dans le Bloc-notes.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20131745.png)
+
+**9.** Je vérifie que les fichiers .env et Dockerfile sont bien présents.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20131749.png)
+
+**10.** Je construis mon image wordpress-perso:1.0 avec docker build et je vérifie qu'elle apparaît dans docker images.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20131953.png)
+
+**11.** Je relance MySQL avec --env-file .env (plus aucun mot de passe dans la commande) et --restart unless-stopped.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20132217.png)
+
+**12.** Les logs montrent que MySQL est prêt, sans recréer la base puisqu'elle est déjà dans le volume.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20132444.png)
+
+**13.** Je lance WordPress avec mon image, la restart policy et la limite --memory 512m : le conteneur est (healthy).
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20132837.png)
+
+**14.** Le site fonctionne toujours et je suis encore connecté : les données ont été conservées.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20132939.png)
+
+**15.** docker stats montre la limite de mémoire de WordPress : 142.9MiB / 512MiB.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133434.png)
+
+**16.** J'inspecte le réseau wordpress-net : driver bridge, sous-réseau 172.18.0.0/16, passerelle 172.18.0.1.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133642.png)
+
+**17.** Partie Containers de l'inspection : mysql-wp a l'IP 172.18.0.2 et wordpress-app l'IP 172.18.0.3.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133836.png)
+
+**18.** Les deux conteneurs sont sur le même réseau ; WordPress joint MySQL par son nom, pas par son IP.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133901.png)
+
+**19.** Je vérifie la restart policy de WordPress : unless-stopped.
+
+![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133925.png)
