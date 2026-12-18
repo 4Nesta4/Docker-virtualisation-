@@ -1,6 +1,6 @@
 # TP Docker & virtualisation — WordPress + MySQL en CLI
 
-## Niveau 1 : Novice — Étapes
+## Niveau 1 : Novice 
 
 **1.** Je vérifie que Docker est installé avec docker --version.
 
@@ -124,7 +124,7 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20150111.png)
 
-## Niveau 2 : Engineer — Étapes
+## Niveau 2 : Engineer 
 
 **1.** Je reprends le lendemain : les anciens conteneurs sont arrêtés (Exited (255)) car ils n'avaient pas de restart policy.
 
