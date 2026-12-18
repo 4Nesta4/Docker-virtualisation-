@@ -1,6 +1,6 @@
-# TP Docker & virtualisation — WordPress + MySQL en CLI
+# TP Docker & virtualisation
 
-## Niveau 1 : Novice — Étapes
+## Niveau 1 : Novice
 
 **1.** Je vérifie que Docker est installé avec docker --version.
 
@@ -124,7 +124,7 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20150111.png)
 
-## Niveau 2 : Engineer — Étapes
+## Niveau 2 : Engineer
 
 **1.** Je reprends le lendemain : les anciens conteneurs sont arrêtés (Exited (255)) car ils n'avaient pas de restart policy.
 
@@ -202,7 +202,7 @@
 
 ![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133925.png)
 
-## Niveau 3 : Architect — Étapes
+## Niveau 3 : Architect
 
 **1.** Je supprime les conteneurs de la partie 2, car Docker Compose va les recréer avec les mêmes noms.
 
