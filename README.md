@@ -1,4 +1,4 @@
-# TP Docker & virtualisation — WordPress + MySQL en CLI
+# TP Docker & virtualisation 
 
 ## Niveau 1 : Novice 
 
