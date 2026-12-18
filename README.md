@@ -1,6 +1,6 @@
-# TP Docker & virtualisation 
+# TP Docker & virtualisation — WordPress + MySQL en CLI
 
-## Niveau 1 : Novice 
+## Niveau 1 : Novice — Étapes
 
 **1.** Je vérifie que Docker est installé avec docker --version.
 
@@ -124,7 +124,7 @@
 
 ![capture](Capture%20d%27%C3%A9cran%202026-12-16%20150111.png)
 
-## Niveau 2 : Engineer 
+## Niveau 2 : Engineer — Étapes
 
 **1.** Je reprends le lendemain : les anciens conteneurs sont arrêtés (Exited (255)) car ils n'avaient pas de restart policy.
 
@@ -201,3 +201,45 @@
 **19.** Je vérifie la restart policy de WordPress : unless-stopped.
 
 ![capture](partie2/Capture%20d%27%C3%A9cran%202026-12-18%20133925.png)
+
+## Niveau 3 : Architect — Étapes
+
+**1.** Je supprime les conteneurs de la partie 2, car Docker Compose va les recréer avec les mêmes noms.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20140640.png)
+
+**2.** J'ai créé le fichier docker-compose.yml, qui décrit toute la stack : MySQL, WordPress et phpMyAdmin.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20140826.png)
+
+**3.** Je lance toute la stack avec docker compose up -d : Compose crée le réseau, attend que MySQL soit healthy, puis démarre WordPress et phpMyAdmin. MySQL n'affiche que 3306/tcp : son port n'est pas publié sur l'hôte.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141018.png)
+
+**4.** WordPress fonctionne toujours sur le port 3000, sans perte de données.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141216.png)
+
+**5.** phpMyAdmin est accessible sur le port 8081.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141342.png)
+
+**6.** Page de connexion de phpMyAdmin, où je me connecte avec l'utilisateur wpuser.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141448.png)
+
+**7.** Dans la table wp_posts de la base wordpress, je retrouve mon article directement dans la base de données.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141508.png)
+
+**8.** docker port montre que WordPress est publié sur le port 3000, alors que MySQL n'a aucun port publié.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20141542.png)
+
+**9.** docker compose down supprime les conteneurs et le réseau, les volumes restent, puis docker compose up -d recrée toute la stack.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20142230.png)
+
+**10.** L'article est toujours présent après le down / up.
+
+![capture](partie3/Capture%20d%27%C3%A9cran%202026-12-18%20142255.png)
